@@ -1,156 +1,202 @@
-/* style.css */
 :root {
-    --primary-color: #3b82f6;
-    --primary-hover: #2563eb;
-    --bg-color: #f3f4f6;
-    --card-bg: #ffffff;
-    --text-main: #1f2937;
-    --text-muted: #6b7280;
-    --border-color: #e5e7eb;
-    --success: #10b981;
-    --danger: #ef4444;
-    --warning: #f59e0b;
+    /* Tactical / Retro Khaki Palette */
+    --bg-color: #141410;        /* Deep Mud/Black */
+    --panel-bg: #1f2018;        /* Dark Olive */
+    --text-main: #b8ba88;       /* Dim Khaki */
+    --text-bright: #f0f2c4;     /* Bright Khaki */
+    --accent: #8c8f5e;          /* Muted Green */
+    --alert: #a34e4e;           /* Muted Red */
+    --border: #5e6145;          /* Olive Border */
+
+    --font-stack: 'Courier New', Courier, 'Lucida Console', monospace;
 }
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* Prevent body scroll, we scroll internal elements */
     background-color: var(--bg-color);
     color: var(--text-main);
-    margin: 0;
-    padding: 20px;
-    display: flex;
-    justify-content: center;
-    min-height: 100vh;
+    font-family: var(--font-stack);
+    font-size: 14px;
+    letter-spacing: 0.5px;
 }
 
-/* Main Container to center everything like a card */
+/* CRT Scanline Overlay */
+body::after {
+    content: " ";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.3;
+}
+
+/* Main Layout: Flex Column */
 .container {
-    background: var(--card-bg);
-    width: 100%;
-    max-width: 500px;
-    padding: 2rem;
-    border-radius: 12px;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
     display: flex;
     flex-direction: column;
-    gap: 15px;
-}
-
-/* Typography */
-h1, h2, h3 { margin-top: 0; }
-.status {
-    font-weight: bold;
-    padding: 10px;
-    background: #eef2ff;
-    border-radius: 6px;
-    text-align: center;
-    color: var(--primary-color);
-    margin-bottom: 10px;
-}
-
-/* Inputs & Forms */
-input[type="text"] {
+    height: 100vh;
     width: 100%;
-    padding: 10px;
-    border: 1px solid var(--border-color);
-    border-radius: 6px;
-    box-sizing: border-box; /* Important for padding */
+    max-width: 100%;
+}
+
+/* --- HEADER AREA (Fixed at top) --- */
+.header-panel {
+    background-color: var(--panel-bg);
+    border-bottom: 2px solid var(--border);
+    padding: 10px 20px;
+    flex-shrink: 0; /* Never shrink */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--text-bright);
+    text-transform: uppercase;
+    border-bottom: 1px dashed var(--border);
+    padding-bottom: 5px;
     margin-bottom: 5px;
-    outline: none;
-    transition: border 0.2s;
 }
 
-input[type="text"]:focus {
-    border-color: var(--primary-color);
-}
-
-.input-group {
+/* Input Rows */
+.control-row {
     display: flex;
     gap: 10px;
     align-items: center;
-    margin-bottom: 10px;
+    flex-wrap: wrap;
 }
 
-/* Buttons */
+/* Custom Text Inputs */
+input[type="text"] {
+    background: var(--bg-color);
+    border: 1px solid var(--border);
+    color: var(--text-bright);
+    font-family: var(--font-stack);
+    padding: 8px;
+    text-transform: uppercase;
+    outline: none;
+}
+input[type="text"]:focus { border-color: var(--text-bright); }
+
+/* Custom Buttons (Tactical Keys) */
 button {
-    background-color: var(--primary-color);
-    color: white;
-    border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
+    background: var(--bg-color);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 8px 16px;
+    font-family: var(--font-stack);
+    text-transform: uppercase;
     cursor: pointer;
-    font-weight: 600;
-    transition: background 0.2s;
+    font-weight: bold;
+    transition: all 0.1s;
 }
 
 button:hover {
-    background-color: var(--primary-hover);
+    background: var(--accent);
+    color: #000;
+    border-color: var(--text-bright);
 }
 
-button#resetButton { background-color: var(--text-muted); }
-button#offButton { background-color: var(--danger); }
-button#goButton { background-color: var(--success); }
-button#fadeButton { background-color: var(--warning); color: black; }
-button#clearMsgsButton { background-color: transparent; color: var(--text-muted); border: 1px solid var(--border-color); }
-button#clearMsgsButton:hover { background-color: var(--bg-color); }
+button:active { transform: translateY(2px); }
 
-/* Table for the control grid */
-table {
+/* Specific Signal Buttons */
+.signal-grid {
+    display: flex;
+    gap: 10px;
     width: 100%;
-    border-collapse: separate;
-    border-spacing: 10px;
-    margin: 10px 0;
 }
-td { width: 50%; }
-.control-button {
-    width: 100%;
-    padding: 20px;
-    font-size: 1.2rem;
-}
+.signal-btn { flex: 1; padding: 15px; border: 2px solid var(--border); }
+#goButton:hover { background-color: var(--text-bright); color: #000; }
+#offButton { color: var(--alert); border-color: var(--alert); }
+#offButton:hover { background-color: var(--alert); color: #000; }
 
-/* Message Log */
+/* --- LOG AREA (Fills Middle) --- */
 .message {
-    background: #111827;
-    color: #10b981; /* Terminal green */
-    font-family: 'Courier New', Courier, monospace;
-    padding: 15px;
-    border-radius: 8px;
-    height: 200px;
+    flex-grow: 1;
     overflow-y: auto;
-    font-size: 0.9rem;
-    border: 1px solid var(--text-main);
+    padding: 20px;
+    font-family: var(--font-stack);
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
 }
 
-#copyButton {
-    transition: all 0.2s ease;
-}
-#copyButton:hover {
-    background-color: #eef2ff !important; /* Light indigo hover */
-    cursor: pointer;
+/* Scrollbar Styling */
+.message::-webkit-scrollbar { width: 12px; background: var(--bg-color); }
+.message::-webkit-scrollbar-thumb { background: var(--border); border: 2px solid var(--bg-color); }
+
+.msg-time { opacity: 0.5; margin-right: 10px; }
+.selfMsg { color: #888; }
+.peerMsg { color: var(--text-bright); }
+.cueMsg { color: var(--text-bright); background: var(--accent); color: black; padding: 0 4px; }
+
+/* --- FOOTER AREA (Chat Input) --- */
+.command-line {
+    background-color: var(--panel-bg);
+    border-top: 2px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
-.msg-time { color: #6b7280; font-size: 0.8em; margin-right: 8px; }
-.selfMsg { color: #60a5fa; font-weight: bold; }
-.peerMsg { color: #f472b6; font-weight: bold; }
-.cueMsg { color: #fbbf24; font-weight: bold; }
+.command-line input {
+    flex-grow: 1;
+    border: none;
+    border-bottom: 2px solid var(--border);
+    background: transparent;
+    font-size: 1.1rem;
+}
 
-/* VISUAL CUES (For Receiver) */
+.command-line input:focus { border-color: var(--text-bright); }
+
+/* --- RECEIVER VISUALS --- */
+.display-wrapper {
+    display: flex;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
 .display-box {
     width: 100%;
-    height: 100px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
+    text-align: center;
+    padding: 20px;
+    font-size: 2.5rem;
     font-weight: bold;
-    border-radius: 8px;
-    margin-bottom: 15px;
     text-transform: uppercase;
-    transition: all 0.3s ease;
+    background: var(--bg-color);
+    border: 4px double var(--border);
+    letter-spacing: 5px;
 }
 
 .hidden { display: none; }
-.standby { background-color: var(--text-muted); color: white; }
-.go { background-color: var(--success); color: white; box-shadow: 0 0 20px var(--success); }
-.fade { background-color: var(--warning); color: black; }
-.off { background-color: var(--danger); color: white; }
+
+.standby { color: var(--text-main); opacity: 0.5; }
+.go {
+    background: var(--text-bright);
+    color: var(--bg-color);
+    box-shadow: 0 0 30px var(--text-bright);
+    border-color: var(--text-bright);
+}
+.fade {
+    border-style: dashed;
+    color: var(--text-bright);
+    animation: pulse 1s infinite;
+}
+.off {
+    color: var(--alert);
+    border-color: var(--alert);
+}
+
+@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }

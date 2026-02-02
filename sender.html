@@ -3,47 +3,47 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sender Control</title>
+    <title>Sender Terminal</title>
     <link rel="stylesheet" href="utils/style.css">
     <script src="https://unpkg.com/peerjs@1.5.0/dist/peerjs.min.js"></script>
 </head>
 <body>
 
 <div class="container">
-    <h2>Sender</h2>
+    <div class="header-panel">
+        <h2>Sender Control Node</h2>
 
-    <div class="input-group">
-        <span style="font-weight: bold; white-space: nowrap;">ID: </span>
-        <input type="text" id="receiver-id" title="Input the ID from receive.html" placeholder="Receiver ID">
-        <button id="connect-button">Connect</button>
-    </div>
+        <div class="control-row">
+            <span style="font-weight: bold;">TARGET ID:</span>
+            <input type="text" id="receiver-id" placeholder="ENTER ID" style="width: 200px;">
+            <button id="connect-button">[ CONNECT ]</button>
+            <span id="status" style="margin-left: auto; color: var(--accent);">--</span>
+        </div>
 
-    <div id="status" class="status">--</div>
-
-    <table>
-        <tr>
-            <td><button type="button" class="control-button" id="resetButton">Reset</button></td>
-            <td><button type="button" class="control-button" id="goButton">Go</button></td>
-        </tr>
-        <tr>
-            <td><button type="button" class="control-button" id="fadeButton">Fade</button></td>
-            <td><button type="button" class="control-button" id="offButton">Off</button></td>
-        </tr>
-    </table>
-
-    <div>
-        <input type="text" id="sendMessageBox" placeholder="Enter a message..." autofocus="true">
-        <div style="display: flex; gap: 10px; margin-top: 5px;">
-            <button type="button" id="sendButton" style="flex: 1;">Send</button>
-            <button type="button" id="clearMsgsButton">Clear Log</button>
+        <div class="control-row" style="margin-top: 10px;">
+            <div class="signal-grid">
+                <button type="button" class="signal-btn" id="resetButton">RESET</button>
+                <button type="button" class="signal-btn" id="goButton">GO</button>
+                <button type="button" class="signal-btn" id="fadeButton">FADE</button>
+                <button type="button" class="signal-btn" id="offButton">OFF</button>
+            </div>
         </div>
     </div>
 
-    <div class="message" id="message"></div>
+    <div class="message" id="message">
+        <div>System Initialized. awaiting input...</div>
+    </div>
+
+    <div class="command-line">
+        <span style="padding-top: 8px;">></span>
+        <input type="text" id="sendMessageBox" placeholder="TRANSMIT MESSAGE..." autofocus="true">
+        <button type="button" id="sendButton">SEND</button>
+        <button type="button" id="clearMsgsButton">CLR</button>
+    </div>
 </div>
 
 <script>
-    // ... [KEEP YOUR EXISTING JAVASCRIPT EXACTLY THE SAME] ...
+    // YOUR JS REMAINS EXACTLY THE SAME
     (function () {
         var lastPeerId = null;
         var peer = null;

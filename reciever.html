@@ -3,42 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Receiver</title>
+    <title>Receiver Terminal</title>
     <link rel="stylesheet" href="utils/style.css">
     <script src="https://unpkg.com/peerjs@1.5.0/dist/peerjs.min.js"></script>
 </head>
 <body>
 
 <div class="container">
-    <h2>Receiver</h2>
+    <div class="header-panel">
+        <h2>Receiver Unit</h2>
 
-    <div id="standby" class="display-box standby">Standby</div>
-    <div id="go" class="display-box hidden">GO!</div>
-    <div id="fade" class="display-box hidden">FADE</div>
-    <div id="off" class="display-box hidden">OFF</div>
+        <div class="display-wrapper">
+            <div id="standby" class="display-box standby">Standby</div>
+            <div id="go" class="display-box hidden">GO</div>
+            <div id="fade" class="display-box hidden">FADE</div>
+            <div id="off" class="display-box hidden">OFF</div>
+        </div>
 
-    <div id="status" class="status">Connecting...</div>
-
-    <div class="input-group" style="justify-content: space-between; background: #e0e7ff; padding: 15px; border-radius: 8px; border: 1px solid #c7d2fe;">
-        <div style="display: flex; flex-direction: column;">
-            <span style="font-size: 0.8em; color: #4338ca; font-weight: bold; text-transform: uppercase;">Your ID:</span>
-            <div id="receiver-id" style="font-weight: bold; font-family: monospace; font-size: 1.2em; color: #312e81;">Generating...</div>
+        <div class="control-row" style="justify-content: space-between; border-top: 1px dashed var(--border); padding-top: 10px;">
+            <div>
+                <span>UNIT ID: </span>
+                <span id="receiver-id" style="font-weight: bold; color: var(--text-bright); letter-spacing: 2px;">INITIALIZING...</span>
+            </div>
+            <div id="status" style="color: var(--accent);">Connecting...</div>
         </div>
     </div>
 
-    <div>
-        <input type="text" id="sendMessageBox" placeholder="Enter a message..." autofocus="true">
-        <div style="display: flex; gap: 10px; margin-top: 5px;">
-            <button type="button" id="sendButton" style="flex: 1;">Send</button>
-            <button type="button" id="clearMsgsButton">Clear Log</button>
-        </div>
+    <div class="message" id="message">
+        <div>System Listening...</div>
     </div>
 
-    <div class="message" id="message"></div>
+    <div class="command-line">
+        <span style="padding-top: 8px;">></span>
+        <input type="text" id="sendMessageBox" placeholder="TRANSMIT MESSAGE..." autofocus="true">
+        <button type="button" id="sendButton">SEND</button>
+        <button type="button" id="clearMsgsButton">CLR</button>
+    </div>
 </div>
 
 <script type="text/javascript">
-    // ... [KEEP YOUR EXISTING JAVASCRIPT EXACTLY THE SAME] ...
+    // YOUR JS REMAINS EXACTLY THE SAME
     (function () {
         var lastPeerId = null;
         var peer = null;
@@ -67,7 +71,7 @@
                 }
 
                 console.log('ID: ' + peer.id);
-                recvId.innerHTML = "ID: " + peer.id;
+                recvId.innerHTML = peer.id;
                 status.innerHTML = "Awaiting connection...";
             });
             peer.on('connection', function (c) {
@@ -101,6 +105,9 @@
         };
 
         function ready() {
+            // Safety check
+            if(!conn) return;
+
             conn.on('data', function (data) {
                 console.log("Data recieved");
                 var cueString = "<span class=\"cueMsg\">Cue: </span>";

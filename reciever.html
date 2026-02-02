@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receiver</title>
+    <link rel="stylesheet" href="utils/style.css">
+    <script src="https://unpkg.com/peerjs@1.5.0/dist/peerjs.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Receiver</h2>
+
+    <div id="standby" class="display-box standby">Standby</div>
+    <div id="go" class="display-box hidden">GO!</div>
+    <div id="fade" class="display-box hidden">FADE</div>
+    <div id="off" class="display-box hidden">OFF</div>
+
+    <div id="status" class="status">Connecting...</div>
+
+    <div class="input-group" style="justify-content: space-between; background: #e0e7ff; padding: 15px; border-radius: 8px; border: 1px solid #c7d2fe;">
+        <div style="display: flex; flex-direction: column;">
+            <span style="font-size: 0.8em; color: #4338ca; font-weight: bold; text-transform: uppercase;">Your ID:</span>
+            <div id="receiver-id" style="font-weight: bold; font-family: monospace; font-size: 1.2em; color: #312e81;">Generating...</div>
+        </div>
+    </div>
+
+    <div>
+        <input type="text" id="sendMessageBox" placeholder="Enter a message..." autofocus="true">
+        <div style="display: flex; gap: 10px; margin-top: 5px;">
+            <button type="button" id="sendButton" style="flex: 1;">Send</button>
+            <button type="button" id="clearMsgsButton">Clear Log</button>
+        </div>
+    </div>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script type="text/javascript">
+    // ... [KEEP YOUR EXISTING JAVASCRIPT EXACTLY THE SAME] ...
+    (function () {
+        var lastPeerId = null;
+        var peer = null;
+        var peerId = null;
+        var conn = null;
+        var recvId = document.getElementById("receiver-id");
+        var status = document.getElementById("status");
+        var message = document.getElementById("message");
+        var standbyBox = document.getElementById("standby");
+        var goBox = document.getElementById("go");
+        var fadeBox = document.getElementById("fade");
+        var offBox = document.getElementById("off");
+        var sendMessageBox = document.getElementById("sendMessageBox");
+        var sendButton = document.getElementById("sendButton");
+        var clearMsgsButton = document.getElementById("clearMsgsButton");
+
+        function initialize() {
+            peer = new Peer(null, { debug: 2 });
+
+            peer.on('open', function (id) {
+                if (peer.id === null) {
+                    console.log('Received null id from peer open');
+                    peer.id = lastPeerId;
+                } else {
+                    lastPeerId = peer.id;
+                }
+
+                console.log('ID: ' + peer.id);
+                recvId.innerHTML = "ID: " + peer.id;
+                status.innerHTML = "Awaiting connection...";
+            });
+            peer.on('connection', function (c) {
+                if (conn && conn.open) {
+                    c.on('open', function() {
+                        c.send("Already connected to another client");
+                        setTimeout(function() { c.close(); }, 500);
+                    });
+                    return;
+                }
+
+                conn = c;
+                console.log("Connected to: " + conn.peer);
+                status.innerHTML = "Connected";
+                ready();
+            });
+            peer.on('disconnected', function () {
+                status.innerHTML = "Connection lost. Please reconnect";
+                peer.id = lastPeerId;
+                peer._lastServerId = lastPeerId;
+                peer.reconnect();
+            });
+            peer.on('close', function() {
+                conn = null;
+                status.innerHTML = "Connection destroyed. Please refresh";
+            });
+            peer.on('error', function (err) {
+                console.log(err);
+                alert('' + err);
+            });
+        };
+
+        function ready() {
+            conn.on('data', function (data) {
+                console.log("Data recieved");
+                var cueString = "<span class=\"cueMsg\">Cue: </span>";
+                switch (data) {
+                    case 'Go':
+                        go();
+                        addMessage(cueString + data);
+                        break;
+                    case 'Fade':
+                        fade();
+                        addMessage(cueString + data);
+                        break;
+                    case 'Off':
+                        off();
+                        addMessage(cueString + data);
+                        break;
+                    case 'Reset':
+                        reset();
+                        addMessage(cueString + data);
+                        break;
+                    default:
+                        addMessage("<span class=\"peerMsg\">Peer: </span>" + data);
+                        break;
+                };
+            });
+            conn.on('close', function () {
+                status.innerHTML = "Connection reset<br>Awaiting connection...";
+                conn = null;
+            });
+        }
+
+        function go() {
+            standbyBox.className = "display-box hidden";
+            goBox.className = "display-box go";
+            fadeBox.className = "display-box hidden";
+            offBox.className = "display-box hidden";
+            return;
+        };
+
+        function fade() {
+            standbyBox.className = "display-box hidden";
+            goBox.className = "display-box hidden";
+            fadeBox.className = "display-box fade";
+            offBox.className = "display-box hidden";
+            return;
+        };
+
+        function off() {
+            standbyBox.className = "display-box hidden";
+            goBox.className = "display-box hidden";
+            fadeBox.className = "display-box hidden";
+            offBox.className = "display-box off";
+            return;
+        }
+
+        function reset() {
+            standbyBox.className = "display-box standby";
+            goBox.className = "display-box hidden";
+            fadeBox.className = "display-box hidden";
+            offBox.className = "display-box hidden";
+            return;
+        };
+
+        function addMessage(msg) {
+            var now = new Date();
+            var h = now.getHours();
+            var m = addZero(now.getMinutes());
+            var s = addZero(now.getSeconds());
+            if (h > 12) h -= 12; else if (h === 0) h = 12;
+            function addZero(t) { if (t < 10) t = "0" + t; return t; };
+            message.innerHTML = "<br><span class=\"msg-time\">" + h + ":" + m + ":" + s + "</span>  -  " + msg + message.innerHTML;
+        }
+
+        function clearMessages() {
+            message.innerHTML = "";
+            addMessage("Msgs cleared");
+        }
+
+        sendMessageBox.addEventListener('keypress', function (e) {
+            var event = e || window.event;
+            var char = event.which || event.keyCode;
+            if (char == '13') sendButton.click();
+        });
+
+        sendButton.addEventListener('click', function () {
+            if (conn && conn.open) {
+                var msg = sendMessageBox.value;
+                sendMessageBox.value = "";
+                conn.send(msg);
+                addMessage("<span class=\"selfMsg\">Self: </span>" + msg);
+            } else {
+                console.log('Connection is closed');
+            }
+        });
+
+        clearMsgsButton.addEventListener('click', clearMessages);
+        initialize();
+    })();
+</script>
+</body>
+</html>

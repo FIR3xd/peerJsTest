@@ -1,0 +1,156 @@
+/* style.css */
+:root {
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --bg-color: #f3f4f6;
+    --card-bg: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border-color: #e5e7eb;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Main Container to center everything like a card */
+.container {
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 500px;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Typography */
+h1, h2, h3 { margin-top: 0; }
+.status {
+    font-weight: bold;
+    padding: 10px;
+    background: #eef2ff;
+    border-radius: 6px;
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+/* Inputs & Forms */
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box; /* Important for padding */
+    margin-bottom: 5px;
+    outline: none;
+    transition: border 0.2s;
+}
+
+input[type="text"]:focus {
+    border-color: var(--primary-color);
+}
+
+.input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+/* Buttons */
+button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button#resetButton { background-color: var(--text-muted); }
+button#offButton { background-color: var(--danger); }
+button#goButton { background-color: var(--success); }
+button#fadeButton { background-color: var(--warning); color: black; }
+button#clearMsgsButton { background-color: transparent; color: var(--text-muted); border: 1px solid var(--border-color); }
+button#clearMsgsButton:hover { background-color: var(--bg-color); }
+
+/* Table for the control grid */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 10px;
+    margin: 10px 0;
+}
+td { width: 50%; }
+.control-button {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.2rem;
+}
+
+/* Message Log */
+.message {
+    background: #111827;
+    color: #10b981; /* Terminal green */
+    font-family: 'Courier New', Courier, monospace;
+    padding: 15px;
+    border-radius: 8px;
+    height: 200px;
+    overflow-y: auto;
+    font-size: 0.9rem;
+    border: 1px solid var(--text-main);
+}
+
+#copyButton {
+    transition: all 0.2s ease;
+}
+#copyButton:hover {
+    background-color: #eef2ff !important; /* Light indigo hover */
+    cursor: pointer;
+}
+
+.msg-time { color: #6b7280; font-size: 0.8em; margin-right: 8px; }
+.selfMsg { color: #60a5fa; font-weight: bold; }
+.peerMsg { color: #f472b6; font-weight: bold; }
+.cueMsg { color: #fbbf24; font-weight: bold; }
+
+/* VISUAL CUES (For Receiver) */
+.display-box {
+    width: 100%;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.hidden { display: none; }
+.standby { background-color: var(--text-muted); color: white; }
+.go { background-color: var(--success); color: white; box-shadow: 0 0 20px var(--success); }
+.fade { background-color: var(--warning); color: black; }
+.off { background-color: var(--danger); color: white; }
